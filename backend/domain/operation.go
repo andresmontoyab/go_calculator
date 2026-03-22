@@ -1,6 +1,9 @@
 package domain
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+)
 
 // Priority defines the execution order of operations.
 // Lower values execute first (Start=0 is always first, High=1 before Low=2).
@@ -75,6 +78,8 @@ func operableFromSymbol(symbol string) (Operable, error) {
 		return MultiplyOperable{}, nil
 	case "/":
 		return DivisionOperable{}, nil
+	case "^":
+		return ExponentiateOperable{}, nil
 	default:
 		return nil, fmt.Errorf("%w: %q", ErrUnknownSymbol, symbol)
 	}
@@ -124,5 +129,14 @@ func (DivisionOperable) Apply(initial, value float64) (float64, error) {
 	}
 	return initial / value, nil
 }
-func (DivisionOperable) Symbol() string   { return "/" }
+func (DivisionOperable) Symbol() string     { return "/" }
 func (DivisionOperable) Priority() Priority { return PriorityHigh }
+
+// ExponentiateOperable raises the accumulated result to the power of value.
+type ExponentiateOperable struct{}
+
+func (ExponentiateOperable) Apply(initial, value float64) (float64, error) {
+	return math.Pow(initial, value), nil
+}
+func (ExponentiateOperable) Symbol() string     { return "^" }
+func (ExponentiateOperable) Priority() Priority { return PriorityHigh }

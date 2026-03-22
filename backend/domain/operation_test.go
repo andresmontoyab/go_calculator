@@ -139,6 +139,32 @@ func TestDivisionOperable_Apply(t *testing.T) {
 	}
 }
 
+func TestExponentiateOperable_Apply(t *testing.T) {
+	exponentiateOperation := domain.ExponentiateOperable{}
+	tests := []struct {
+		name    string
+		initial float64
+		value   float64
+		want    float64
+	}{
+		{"2 to the power of 3", 2, 3, 8},
+		{"any number to the power of 0", 5, 0, 1},
+		{"0 to any positive power", 0, 5, 0},
+		{"square root via 0.5 exponent", 4, 0.5, 2},
+	}
+	for _, testCase := range tests {
+		t.Run(testCase.name, func(t *testing.T) {
+			got, err := exponentiateOperation.Apply(testCase.initial, testCase.value)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if got != testCase.want {
+				t.Errorf("Apply = %v, want %v", got, testCase.want)
+			}
+		})
+	}
+}
+
 // --- Operation construction and Apply tests ---
 
 func TestNewOperation_UnsupportedSymbol(t *testing.T) {
@@ -208,6 +234,7 @@ func TestOperable_PriorityAndSymbol(t *testing.T) {
 		{"subtract", domain.SubtractOperable{}, "-", domain.PriorityLow},
 		{"multiply", domain.MultiplyOperable{}, "*", domain.PriorityHigh},
 		{"division", domain.DivisionOperable{}, "/", domain.PriorityHigh},
+		{"exponentiate", domain.ExponentiateOperable{}, "^", domain.PriorityHigh},
 	}
 	for _, testCase := range tests {
 		t.Run(testCase.name, func(t *testing.T) {
