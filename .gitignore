@@ -15,3 +15,8 @@ frontend/coverage/
 # OS
 .DS_Store
 Thumbs.db
+
+# Claude Code
+.claude/
+frontend/.claude/
+backend/.claude/
