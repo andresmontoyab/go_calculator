@@ -1,0 +1,58 @@
+.btn {
+  height: 52px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: filter 0.1s, transform 0.08s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  font-family: inherit;
+}
+
+.btn:hover {
+  filter: brightness(1.18);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.number {
+  background: #1e2a45;
+  color: #ffffff;
+}
+
+.operator {
+  background: #243050;
+  color: #ffffff;
+}
+
+.action {
+  background: #1e2a45;
+  color: #ffffff80;
+  font-size: 15px;
+}
+
+.equals {
+  background: #dde3f0;
+  color: #0d1b3e;
+  font-size: 20px;
+  font-weight: 500;
+  height: 48px;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    height: 60px;
+    font-size: 20px;
+  }
+
+  .equals {
+    height: 56px;
+  }
+}

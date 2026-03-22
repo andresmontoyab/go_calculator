@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/andmo/OneDrive/Documentos/proyectos/study/go/calculator/backend/adapters/http/**)",
+      "Read(//c/Users/andmo/OneDrive/Documentos/proyectos/study/go/calculator/backend/adapters/http//**)",
+      "Bash(npm test:*)"
+    ]
+  }
+}

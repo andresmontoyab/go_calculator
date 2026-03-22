@@ -1,0 +1,17 @@
+# Go
+backend/server
+backend/coverage.out
+backend/coverage
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Environment files
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
