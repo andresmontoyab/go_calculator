@@ -61,6 +61,18 @@ func TestExpressionToOperationTranslator(t *testing.T) {
 			wantSymbols: []string{"", "/"},
 		},
 		{
+			name:        "exponentiation: 2^3",
+			expression:  "2^3",
+			wantValues:  []float64{2, 3},
+			wantSymbols: []string{"", "^"},
+		},
+		{
+			name:        "exponentiation with addition: 1 + 2 ^ 3",
+			expression:  "1 + 2 ^ 3",
+			wantValues:  []float64{2, 3, 1},
+			wantSymbols: []string{"", "^", "+"},
+		},
+		{
 			name:       "unsupported symbol & returns error",
 			expression: "1 & 2",
 			wantErr:    true,
@@ -131,6 +143,9 @@ func TestTranslatorResultExecutesToCorrectValue(t *testing.T) {
 		{"10 / 2", 5},
 		{"5 - 3", 2},
 		{"42", 42},
+		{"2 ^ 3", 8},
+		{"1 + 2 ^ 3", 9},   // 2^3=8, +1 = 9
+		{"2 ^ 3 + 1", 9},   // 2^3=8, +1 = 9
 	}
 
 	for _, testCase := range tests {

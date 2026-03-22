@@ -62,6 +62,13 @@ func TestCalculateHandler(t *testing.T) {
 			checkBody:  true,
 		},
 		{
+			name:       "exponentiation 2^3",
+			body:       `{"expression":"2 ^ 3"}`,
+			wantStatus: http.StatusOK,
+			wantResult: 8,
+			checkBody:  true,
+		},
+		{
 			name:       "division by zero returns 422",
 			body:       `{"expression":"5 / 0"}`,
 			wantStatus: http.StatusUnprocessableEntity,

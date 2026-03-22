@@ -36,7 +36,7 @@ func expressionToOperationTranslator(expression string) ([]domain.Operation, err
 	// is the Start.
 	startIdx := 0
 	for i, pair := range pairs {
-		if pair.symbol == "*" || pair.symbol == "/" {
+		if pair.symbol == "*" || pair.symbol == "/" || pair.symbol == "^" {
 			startIdx = i - 1 // always >= 0: the first pair has symbol ""
 			break
 		}
@@ -47,7 +47,7 @@ func expressionToOperationTranslator(expression string) ([]domain.Operation, err
 
 	// Append high-priority ops first (in expression order).
 	for _, pair := range pairs {
-		if pair.symbol == "*" || pair.symbol == "/" {
+		if pair.symbol == "*" || pair.symbol == "/" || pair.symbol == "^" {
 			op, err := domain.NewOperation(pair.symbol, pair.value)
 			if err != nil {
 				return nil, err
@@ -61,7 +61,7 @@ func expressionToOperationTranslator(expression string) ([]domain.Operation, err
 		if i == startIdx {
 			continue
 		}
-		if pair.symbol == "*" || pair.symbol == "/" {
+		if pair.symbol == "*" || pair.symbol == "/" || pair.symbol == "^" {
 			continue
 		}
 		// Pairs with symbol "" were not the first pair (startIdx=0 is skipped above),
@@ -164,5 +164,5 @@ func tokenize(expression string) ([]string, error) {
 }
 
 func isOperator(symbol string) bool {
-	return symbol == "+" || symbol == "-" || symbol == "*" || symbol == "/"
+	return symbol == "+" || symbol == "-" || symbol == "*" || symbol == "/" || symbol == "^"
 }
